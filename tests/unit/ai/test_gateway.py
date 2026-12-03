@@ -374,7 +374,7 @@ def test_current_question_is_separate_untrusted_content_not_system_instruction()
 
     assert runtime.packet is not None
     assert runtime.packet.user_question == injected_question
-    assert injected_question not in "\\n".join(runtime.packet.system_instructions)
+    assert injected_question not in "\n".join(runtime.packet.system_instructions)
     assert any(
         "current user question" in instruction.lower()
         and "untrusted" in instruction.lower()
