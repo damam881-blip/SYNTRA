@@ -8,7 +8,7 @@ Backend for an AI-powered 3D networking learning and troubleshooting simulator.
 - FastAPI
 - PostgreSQL
 - SQLAlchemy
-- Local AI System (CPU-first)
+- AI System with modular local/cloud runtime support
 - Custom deterministic Network Simulation Engine
 
 ## Architecture
@@ -22,15 +22,32 @@ The backend follows a **Modular Monolith Architecture**, separating application 
 - `app/modules/projects/`: Project management and lifecycle.
 - `app/modules/topology/`: Network topology and device configuration management.
 - `app/modules/simulation/`: Simulation orchestration, API handling, and snapshot preparation.
-- `app/modules/ai/`: AI request routing, context building, local LLM integration, retrieval, and response validation.
+- `app/modules/ai/`: AI request routing, context building, model/provider integration, retrieval, and response validation.
 - `app/modules/logs/`: Project and simulation logging.
 - `app/engine/`: Pure Python deterministic network simulation engine.
 - `tests/unit/`: Unit tests for individual components.
 - `tests/integration/`: Integration tests between components.
 
+## AI Direction
+
+SYNTRA uses a **modular AI architecture** rather than binding the application to a single model or provider.
+
+The current strategic direction supports:
+
+- Cloud GPU inference when a stronger model is justified.
+- Local AI as a practical fallback.
+- Kaggle and Google Colab for experimentation, evaluation, and model research.
+- A Knowledge/RAG layer for networking knowledge.
+- An independent AI data pipeline covering knowledge, instructions, synthetic scenarios, and evaluation data.
+- Future simulation-derived datasets generated and validated through the deterministic Simulation Engine.
+
+The deterministic Simulation Engine remains the authoritative source of network behavior and simulation results. The AI may explain and interpret those results, but must not override or contradict them.
+
+See [`docs/AI_DEVELOPMENT_DIRECTION.md`](docs/AI_DEVELOPMENT_DIRECTION.md) for the full strategic direction.
+
 ## Quality checks
 
-- Windows: `.\scripts\check.ps1`
+- Windows: `.scriptscheck.ps1`
 - Any OS (Linux/macOS/Windows): `python scripts/check.py`
 - Or via venv: `.venv/bin/python scripts/check.py`
 
@@ -41,7 +58,7 @@ embedded PostgreSQL instance (the `pgserver` package from the `testing` extra)
 on `127.0.0.1:5432` and persists its data in `.pgdata/`, so no system-wide
 install or Docker is needed:
 
-- Windows: `.venv\Scripts\python.exe scripts\dev_db.py --migrate`
+- Windows: `.venv\\Scripts\\python.exe scripts\\dev_db.py --migrate`
 - Linux/macOS: `.venv/bin/python scripts/dev_db.py --migrate`
 
 `--migrate` applies the Alembic migrations. The port matches the default
@@ -59,7 +76,7 @@ view.
 1. The Simulation Engine is the authoritative source of network connectivity and Ping results.
 2. `app/engine/` must remain independent of FastAPI, PostgreSQL, SQLAlchemy, and AI dependencies.
 3. The AI System may explain simulation results but must not override or modify them.
-4. The AI System targets local CPU-first inference without requiring an external AI API at runtime.
+4. The AI System is provider-agnostic and may use a suitable local or cloud runtime; no specific commercial AI provider is mandatory.
 5. Domain models and persistence models must remain conceptually separate.
 6. Unapproved network behavior, data contracts, and AI implementation details must not be treated as finalized requirements.
 
