@@ -47,7 +47,7 @@ See [`docs/AI_DEVELOPMENT_DIRECTION.md`](docs/AI_DEVELOPMENT_DIRECTION.md) for t
 
 ## Quality checks
 
-- Windows: `.scriptscheck.ps1`
+- Windows: `.\\scripts\\check.ps1`
 - Any OS (Linux/macOS/Windows): `python scripts/check.py`
 - Or via venv: `.venv/bin/python scripts/check.py`
 
