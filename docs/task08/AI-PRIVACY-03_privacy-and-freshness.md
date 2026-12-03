@@ -40,6 +40,10 @@ specified with the TASK-09 model selection.
 - Authoritative facts are structured fields, not free text supplied by a model.
 - The instruction packet states that the Engine is the only authority and that
   facts must not be invented.
+- Both the current question and supplied conversation turns are explicitly
+  identified as untrusted user content. They cannot expand the selected context
+  scope, override system instructions, reveal protected data, invent network
+  facts, or authorize topology/simulation mutations.
 - Grounding is attached after generation and validated against the context.
 - Mutation claims are rejected.
 - Contradictions of the aggregate outcome are rejected.
@@ -114,8 +118,15 @@ The contract represents this as:
 ```
 
 HTTP status remains `200` because the request was processed and the AI outcome
-is a structured result. Error categories, timeouts, and fallback policy remain
-to be specified; the current template runtime has no timeout path.
+is a structured result. The Gateway recognises a typed `RuntimeTimeoutError`
+and maps it to `UNAVAILABLE` with reason `RUNTIME_TIMEOUT`, while preserving
+backend-derived grounding.
+
+This is a timeout signal contract, not a hard wall-clock timeout implementation:
+the deterministic template performs no long-running inference. A concrete
+TASK-09 runtime must enforce its configured deadline and cancel/stop work where
+the runtime supports it before raising `RuntimeTimeoutError`. Cloud/local
+fallback routing remains TASK-10 work.
 
 ## 8. Security items still pending
 
