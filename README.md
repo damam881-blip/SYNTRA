@@ -34,7 +34,7 @@ SYNTRA follows a **Cloud-first AI runtime strategy with Local AI as a fallback**
 
 - **Primary runtime:** Cloud-hosted model inference. The initial economical evaluation target is RunPod Serverless with an NVIDIA L4 GPU (24 GB VRAM), using scale-to-zero and starting with one worker.
 - **Fallback runtime:** A suitable local model for essential AI assistance when cloud inference is unavailable. The local model is not expected to match the primary cloud model's full capabilities.
-- **Cost control:** An initial experimental compute-budget target of approximately USD 20/month, to be reviewed against actual usage. This is a planning target, not a guaranteed hosting quote.
+- **Cost control:** Usage-based Serverless billing. Flex workers scale to zero when idle, so GPU compute is not charged while workers are stopped. Compute charges apply while workers run, including cold starts, request processing, and the configured idle timeout; storage may be billed separately. No fixed monthly compute amount is assumed. Optional spend limits and alerts should be configured where supported.
 - **Experimentation:** Kaggle and Google Colab for research, evaluation, embeddings, RAG, benchmarking, and fine-tuning/LoRA experiments only when justified.
 - **Knowledge:** A Knowledge/RAG layer supported by an independent AI data pipeline covering knowledge, instructions, synthetic scenarios, and evaluation data.
 - **Future ground truth:** Simulation-derived datasets generated and validated through the deterministic Simulation Engine.
