@@ -30,18 +30,18 @@ The backend follows a **Modular Monolith Architecture**, separating application 
 
 ## AI Direction
 
-SYNTRA follows a **Cloud-first AI runtime strategy with Local AI as a fallback**.
+SYNTRA follows a **Cloud-primary runtime strategy with a Local AI fallback**, but paid Cloud deployment is activated only after the AI system and fallback have been validated.
 
-- **Primary runtime:** Cloud-hosted model inference. The initial economical evaluation target is RunPod Serverless with an NVIDIA L4 GPU (24 GB VRAM), using scale-to-zero and starting with one worker.
-- **Fallback runtime:** A suitable local model for essential AI assistance when cloud inference is unavailable. The local model is not expected to match the primary cloud model's full capabilities.
-- **Cost control:** Usage-based Serverless billing. Flex workers scale to zero when idle, so GPU compute is not charged while workers are stopped. Compute charges apply while workers run, including cold starts, request processing, and the configured idle timeout; storage may be billed separately. No fixed monthly compute amount is assumed. Optional spend limits and alerts should be configured where supported.
-- **Experimentation:** Kaggle and Google Colab for research, evaluation, embeddings, RAG, benchmarking, and fine-tuning/LoRA experiments only when justified.
-- **Knowledge:** A Knowledge/RAG layer supported by an independent AI data pipeline covering knowledge, instructions, synthetic scenarios, and evaluation data.
+- **Experimentation first:** Model selection, Evaluation, RAG, Embeddings, justified Fine-tuning/LoRA experiments, and Benchmarking must first be carried out on Kaggle and/or Google Colab. Do not use paid Cloud GPU resources for routine early experimentation.
+- **Readiness gate:** The primary model/system must demonstrate stable and efficient performance on representative SYNTRA tasks, the self-hosted RAG/embedding pipeline must be validated, and the Local fallback must be implemented and successfully tested before Cloud deployment.
+- **Primary runtime after approval:** A self-hosted Cloud model. RunPod Serverless with an NVIDIA L4 GPU (24 GB VRAM), scale-to-zero, and one worker is an initial economical deployment candidate, not a permanent provider/GPU decision.
+- **Fallback runtime:** A suitable self-hosted Local model for essential AI assistance when Cloud inference is unavailable. It must be independently tested and is not expected to match the primary model's full capabilities.
+- **No external AI APIs:** SYNTRA must not call third-party hosted AI APIs for answers, explanations, tutoring, troubleshooting, recommendations, embeddings, reranking, RAG, or any other AI response. The team builds and controls its own AI pipeline and inference service, using suitable open-weight models and open-source software as controlled building blocks.
+- **Cloud cost control:** After the readiness gate, use usage-based Serverless billing. Flex workers scale to zero when idle, so GPU compute is not charged while workers are stopped. Compute charges apply while workers run, including cold starts, request processing, and configured idle timeout; storage may be billed separately. No fixed monthly compute amount is assumed.
+- **Knowledge:** A SYNTRA-controlled Knowledge/RAG layer supported by an independent AI data pipeline covering knowledge, instructions, synthetic scenarios, and evaluation data.
 - **Future ground truth:** Simulation-derived datasets generated and validated through the deterministic Simulation Engine.
 
 The deterministic Simulation Engine remains the authoritative source of network behavior and simulation results. The AI may explain and interpret those results, but must not override or contradict them.
-
-The model, GPU, and cloud provider are not permanently selected. They must be validated through quality, latency, throughput, reliability, and cost benchmarks before a final deployment choice.
 
 See [`docs/AI_DEVELOPMENT_DIRECTION.md`](docs/AI_DEVELOPMENT_DIRECTION.md) for the full strategic direction.
 
