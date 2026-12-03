@@ -78,6 +78,12 @@ Networking knowledge should primarily be handled through the Knowledge/RAG layer
 
 ## 6. Compute and Runtime Strategy
 
+The agreed runtime direction is **Cloud-first with Local AI as a fallback**.
+
+Cloud AI is the default primary runtime for SYNTRA because it gives the project access to stronger models and more capable inference hardware without being constrained by the local development laptop.
+
+Local AI remains a fallback path for essential AI assistance when the cloud runtime is unavailable or unreachable. The fallback model may have more limited capabilities than the primary cloud model; equivalent output quality is not assumed.
+
 The verified primary local development target is:
 
 - Dell G15 5520
@@ -87,9 +93,28 @@ The verified primary local development target is:
 - 4 GB VRAM
 - Intel Iris Xe integrated GPU
 
-Compute resources will be used according to the stage of development:
+### 6.1 Cloud Runtime: Serverless First
 
-### Kaggle / Google Colab
+The initial economical deployment strategy is to evaluate **RunPod Serverless** for the primary cloud inference runtime.
+
+The starting benchmark candidate is:
+
+- NVIDIA L4 GPU
+- 24 GB VRAM
+- Serverless execution with scale-to-zero when no workers are needed
+- Start with a single worker and increase concurrency only when measured demand requires it
+
+This is an initial evaluation target, not a permanent GPU or provider commitment. The model, quantization, context length, cold-start behavior, latency, throughput, and response quality must be benchmarked before final selection.
+
+For a scheduled demonstration with predictable usage, a time-limited dedicated GPU Pod may be compared with Serverless. It should be stopped when it is no longer required.
+
+### 6.2 Initial Cost-Control Target
+
+Use **approximately USD 20 per month as an initial experimental compute-budget target**, not as a guaranteed hosting quote or a hard production budget.
+
+Track actual worker runtime and configure usage limits or alerts where the provider supports them. Storage, network transfer, taxes, idle resources, and other provider-specific charges may be additional. Reassess the budget after measuring real request volume and model performance.
+
+### 6.3 Kaggle / Google Colab
 
 Use free cloud GPU environments for:
 
@@ -103,22 +128,17 @@ Use free cloud GPU environments for:
 
 These environments are research/experimentation resources, not mandatory permanent runtime infrastructure.
 
-### Cloud GPU
-
-A rented cloud GPU may be used when stronger computation is needed for:
-
-- stronger model experiments
-- performance testing
-- integration validation
-- final demonstration/runtime testing where appropriate
-
-The architecture should not be permanently tied to one cloud provider.
-
-### Local AI
+### 6.4 Local AI Fallback
 
 A suitable local model should remain supported as a fallback option where practical, subject to the laptop's RAM/VRAM and performance constraints.
 
-The current direction therefore allows a stronger cloud model to be the primary runtime when justified, with local AI available as a fallback.
+The local fallback should cover the essential supported assistance path where feasible. It is not required to match the primary cloud model's quality, context capacity, or throughput.
+
+### 6.5 Provider and Model Portability
+
+The architecture must not be permanently tied to RunPod, a specific GPU, or a specific model.
+
+RunPod Serverless and L4 are the initial economical evaluation choices only. The provider and hardware can change after benchmarking, cost review, or operational testing.
 
 ## 7. Modular AI Architecture
 
@@ -133,10 +153,13 @@ The intended architectural capabilities include:
 - Knowledge/RAG Layer
 - Retriever
 - Response Validation
+- Runtime selection and cloud-to-local fallback handling
 
 Conceptually:
 
-`SYNTRA Backend → AI Gateway → Model/Provider Abstraction → Local or Cloud AI`
+`SYNTRA Backend → AI Gateway → Model/Provider Abstraction → Cloud AI (Primary)`
+
+`                                                         ↘ Local AI (Fallback)`
 
 The Unity application and deterministic Simulation Engine should not become coupled to a specific AI model or provider.
 
@@ -144,7 +167,9 @@ The Unity application and deterministic Simulation Engine should not become coup
 
 SYNTRA should not introduce a mandatory dependency on a commercial hosted AI API without explicit project approval.
 
-External services may be used for experimentation or controlled cloud inference where approved, but the architecture must remain provider-agnostic and should not silently depend on a single commercial AI API.
+The preferred cloud direction is to run a selected model on rented GPU infrastructure where technically and economically appropriate. External model APIs may be evaluated separately, but must not become an unapproved mandatory dependency.
+
+The architecture must remain provider-agnostic and should not silently depend on a single commercial AI API.
 
 ## 9. Reliability and Context
 
@@ -161,6 +186,8 @@ A future Context Builder may combine:
 
 Response validation should be used where appropriate, especially to prevent AI responses from contradicting authoritative simulation results.
 
+Cloud-to-local fallback behavior should be explicit and observable. The system should handle cloud unavailability, timeouts, and failed requests without silently presenting a weaker fallback response as though it came from the primary model.
+
 ## 10. Development Sequence
 
 The overall direction is:
@@ -174,6 +201,14 @@ The overall direction is:
 ↓
 
 `Baseline Model + RAG`
+
+↓
+
+`Benchmark Cloud and Local Runtime Options`
+
+↓
+
+`Cloud-first Runtime Integration + Local Fallback`
 
 ↓
 
@@ -205,9 +240,13 @@ Future AI work should preserve these principles:
 - Do not treat unvalidated synthetic data as Simulation Engine ground truth.
 - Do not introduce mandatory paid AI dependencies without explicit approval.
 - Do not claim implementation or dataset completion without evidence.
+- Do not leave paid GPU resources running when they are not needed.
+- Do not treat the initial L4/$20 planning assumptions as guaranteed final costs.
 
 ## Final Direction
 
-SYNTRA will build its AI infrastructure and data pipeline progressively, starting with a baseline model and a Knowledge/RAG approach. As the deterministic Simulation Engine becomes stable, it will be used to generate validated project-specific networking data. Kaggle and Google Colab will support experimentation, cloud GPU resources will be available for stronger models and final validation when needed, and local AI will remain a practical fallback.
+SYNTRA will build its AI infrastructure and data pipeline progressively, starting with a baseline model and a Knowledge/RAG approach. The agreed runtime strategy is Cloud-first: a cloud-hosted model is the primary AI runtime, initially evaluating RunPod Serverless with an L4 GPU as an economical starting point. Local AI remains a fallback for essential assistance when cloud inference is unavailable. Kaggle and Google Colab support experimentation, while the model, provider, and GPU selection remain subject to benchmark results and cost review.
+
+As the deterministic Simulation Engine becomes stable, it will be used to generate validated project-specific networking data. The Simulation Engine remains the authority for network behavior and simulation outcomes.
 
 This document is the current strategic reference for the future SYNTRA AI direction. Current task specifications remain authoritative for implementation scope.
