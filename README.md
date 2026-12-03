@@ -8,7 +8,7 @@ Backend for an AI-powered 3D networking learning and troubleshooting simulator.
 - FastAPI
 - PostgreSQL
 - SQLAlchemy
-- AI System with modular local/cloud runtime support
+- AI System with cloud-first runtime and local fallback
 - Custom deterministic Network Simulation Engine
 
 ## Architecture
@@ -30,18 +30,18 @@ The backend follows a **Modular Monolith Architecture**, separating application 
 
 ## AI Direction
 
-SYNTRA uses a **modular AI architecture** rather than binding the application to a single model or provider.
+SYNTRA follows a **Cloud-first AI runtime strategy with Local AI as a fallback**.
 
-The current strategic direction supports:
-
-- Cloud GPU inference when a stronger model is justified.
-- Local AI as a practical fallback.
-- Kaggle and Google Colab for experimentation, evaluation, and model research.
-- A Knowledge/RAG layer for networking knowledge.
-- An independent AI data pipeline covering knowledge, instructions, synthetic scenarios, and evaluation data.
-- Future simulation-derived datasets generated and validated through the deterministic Simulation Engine.
+- **Primary runtime:** Cloud-hosted model inference. The initial economical evaluation target is RunPod Serverless with an NVIDIA L4 GPU (24 GB VRAM), using scale-to-zero and starting with one worker.
+- **Fallback runtime:** A suitable local model for essential AI assistance when cloud inference is unavailable. The local model is not expected to match the primary cloud model's full capabilities.
+- **Cost control:** An initial experimental compute-budget target of approximately USD 20/month, to be reviewed against actual usage. This is a planning target, not a guaranteed hosting quote.
+- **Experimentation:** Kaggle and Google Colab for research, evaluation, embeddings, RAG, benchmarking, and fine-tuning/LoRA experiments only when justified.
+- **Knowledge:** A Knowledge/RAG layer supported by an independent AI data pipeline covering knowledge, instructions, synthetic scenarios, and evaluation data.
+- **Future ground truth:** Simulation-derived datasets generated and validated through the deterministic Simulation Engine.
 
 The deterministic Simulation Engine remains the authoritative source of network behavior and simulation results. The AI may explain and interpret those results, but must not override or contradict them.
+
+The model, GPU, and cloud provider are not permanently selected. They must be validated through quality, latency, throughput, reliability, and cost benchmarks before a final deployment choice.
 
 See [`docs/AI_DEVELOPMENT_DIRECTION.md`](docs/AI_DEVELOPMENT_DIRECTION.md) for the full strategic direction.
 
@@ -76,9 +76,10 @@ view.
 1. The Simulation Engine is the authoritative source of network connectivity and Ping results.
 2. `app/engine/` must remain independent of FastAPI, PostgreSQL, SQLAlchemy, and AI dependencies.
 3. The AI System may explain simulation results but must not override or modify them.
-4. The AI System is provider-agnostic and may use a suitable local or cloud runtime; no specific commercial AI provider is mandatory.
-5. Domain models and persistence models must remain conceptually separate.
-6. Unapproved network behavior, data contracts, and AI implementation details must not be treated as finalized requirements.
+4. The AI runtime is cloud-first with a local fallback. Model/provider abstraction must allow the cloud provider, GPU, or model to be replaced.
+5. No specific commercial hosted AI API is a mandatory dependency without explicit project approval.
+6. Domain models and persistence models must remain conceptually separate.
+7. Unapproved network behavior, data contracts, and AI implementation details must not be treated as finalized requirements.
 
 ## Current Development Status
 
