@@ -120,7 +120,7 @@ With RunPod Flex workers:
 - A fully scaled-down worker does not incur GPU compute charges.
 - Storage and other separately billed resources may still incur charges even when GPU workers are stopped.
 
-Actual monthly cost therefore depends on real request volume, model size and loading time, worker configuration, concurrency, and storage usage. We should measure consumption during testing instead of assuming a USD 20 monthly cost.
+Actual monthly cost therefore depends on real request volume, model size and loading time, worker configuration, concurrency, and storage usage. We should measure consumption during testing before setting any project spending cap.
 
 Configure optional spend limits, balance notifications, or alerts where supported. Set an explicit project spending cap only when the team decides on one; it is a safety control, not the expected monthly bill.
 
