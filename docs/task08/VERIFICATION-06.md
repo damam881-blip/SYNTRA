@@ -157,7 +157,32 @@ Mounted `/api/v1` operation count increased from 29 to 30.
 The Simulation Engine remains the sole authority for outcomes; AI explanations
 are derived from the associated snapshot and validated against it.
 
-## 6. Known test limitations
+## 6. M5 closure hardening added after the 664-test baseline
+
+The M5 closure-hardening branch adds two unit tests:
+
+- `test_runtime_timeout_becomes_structured_unavailable`: a runtime that raises
+  the typed `RuntimeTimeoutError` is mapped to `UNAVAILABLE` /
+  `RUNTIME_TIMEOUT`, and the backend-derived Ping grounding is preserved.
+- `test_current_question_is_separate_untrusted_content_not_system_instruction`:
+  a prompt containing instructions to override system rules, fabricate Ping
+  success, expose protected data and mutate topology stays in the user-question
+  field; the system instruction packet labels it untrusted.
+
+**Execution status:** these additions are not included in the earlier
+664-passing verification result. Run the targeted AI tests and full
+`python scripts/check.py` gate on the M5 hardening branch before recording a new
+pass count.
+
+**Timeout limitation:** this test verifies the typed timeout signal and Gateway
+envelope, not wall-clock enforcement or cancellation. A concrete TASK-09 runtime
+must enforce the configured deadline and stop/cancel work where supported.
+
+**Prompt-injection limitation:** this test verifies the contract boundary only.
+It does not measure a real model's resistance to adversarial prompt injection;
+that evaluation remains in TASK-09.
+
+## 7. Known test limitations
 
 - The deterministic template is not a language model; tests cover formatting and
   grounding, not model quality or hallucination rates.
