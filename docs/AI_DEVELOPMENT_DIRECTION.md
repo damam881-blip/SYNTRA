@@ -108,11 +108,21 @@ This is an initial evaluation target, not a permanent GPU or provider commitment
 
 For a scheduled demonstration with predictable usage, a time-limited dedicated GPU Pod may be compared with Serverless. It should be stopped when it is no longer required.
 
-### 6.2 Initial Cost-Control Target
+### 6.2 Usage-Based Billing and Cost Controls
 
-Use **approximately USD 20 per month as an initial experimental compute-budget target**, not as a guaranteed hosting quote or a hard production budget.
+The expected Serverless operating model is **pay-as-you-go**, not a fixed monthly GPU subscription or a predetermined monthly spend.
 
-Track actual worker runtime and configure usage limits or alerts where the provider supports them. Storage, network transfer, taxes, idle resources, and other provider-specific charges may be additional. Reassess the budget after measuring real request volume and model performance.
+With RunPod Flex workers:
+
+- Workers scale down to zero when there are no requests.
+- GPU compute is billed per second while a worker is running.
+- Billable runtime includes model-loading cold starts, request processing, and the configured idle timeout before the worker stops.
+- A fully scaled-down worker does not incur GPU compute charges.
+- Storage and other separately billed resources may still incur charges even when GPU workers are stopped.
+
+Actual monthly cost therefore depends on real request volume, model size and loading time, worker configuration, concurrency, and storage usage. We should measure consumption during testing instead of assuming a USD 20 monthly cost.
+
+Configure optional spend limits, balance notifications, or alerts where supported. Set an explicit project spending cap only when the team decides on one; it is a safety control, not the expected monthly bill.
 
 ### 6.3 Kaggle / Google Colab
 
@@ -241,7 +251,7 @@ Future AI work should preserve these principles:
 - Do not introduce mandatory paid AI dependencies without explicit approval.
 - Do not claim implementation or dataset completion without evidence.
 - Do not leave paid GPU resources running when they are not needed.
-- Do not treat the initial L4/$20 planning assumptions as guaranteed final costs.
+- Do not treat the initial L4 GPU evaluation choice as a permanent hardware decision or assume a fixed monthly Serverless compute cost.
 
 ## Final Direction
 
