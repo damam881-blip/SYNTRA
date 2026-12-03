@@ -9,7 +9,16 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.api.v1 import connections, devices, interfaces, ping, projects, queries, static_routes
+from app.api.v1 import (
+    ai,
+    connections,
+    devices,
+    interfaces,
+    ping,
+    projects,
+    queries,
+    static_routes,
+)
 
 api_v1_router = APIRouter()
 api_v1_router.include_router(projects.router)
@@ -19,3 +28,4 @@ api_v1_router.include_router(connections.router)
 api_v1_router.include_router(static_routes.router)
 api_v1_router.include_router(queries.router)
 api_v1_router.include_router(ping.router)
+api_v1_router.include_router(ai.router)

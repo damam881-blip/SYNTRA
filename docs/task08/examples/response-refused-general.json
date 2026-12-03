@@ -1,0 +1,32 @@
+{
+  "contract_version": "1.0.0",
+  "request_id": "019a6000-0000-7000-8000-000000000021",
+  "task_type": "CONCEPT_EXPLANATION",
+  "context_scope": "GENERAL",
+  "status": "REFUSED",
+  "answer": "This TASK-08 build provides the AI contract, read-only context pipeline and grounding validation, but no local language model has been selected yet. General tutoring and concept explanations require the TASK-09 model/runtime. No external AI API is used.",
+  "explanation": null,
+  "troubleshooting_steps": [],
+  "practice_questions": [],
+  "grounding": {
+    "context_scope": "GENERAL",
+    "project_id": null,
+    "project_state_revision": null,
+    "project_simulation_revision": null,
+    "test_id": null,
+    "snapshot_id": null,
+    "result_base_simulation_revision": null,
+    "evidence_freshness": "NOT_APPLICABLE",
+    "aggregate_outcome": null,
+    "diagnostic_codes": [],
+    "warning_codes": []
+  },
+  "runtime": {
+    "kind": "DETERMINISTIC_TEMPLATE",
+    "model_id": null,
+    "external_api": false
+  },
+  "refusal_reason": "MODEL_NOT_SELECTED",
+  "unavailable_reason": null,
+  "notice": "No external AI API is used; model selection belongs to TASK-09."
+}

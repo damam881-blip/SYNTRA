@@ -1,0 +1,40 @@
+{
+  "contract_version": "1.0.0",
+  "request_id": "019a6000-0000-7000-8000-000000000011",
+  "task_type": "PRACTICE_GENERATION",
+  "context_scope": "PROJECT",
+  "status": "OK",
+  "answer": "Generated 1 practice question grounded in the current project revision 3.",
+  "explanation": null,
+  "troubleshooting_steps": [],
+  "practice_questions": [
+    {
+      "question": "How many devices are in the current topology, by kind?",
+      "expected_answer": "2 devices: 2 PC.",
+      "grounding_refs": [
+        "019a6000-0000-7000-8000-000000000012"
+      ]
+    }
+  ],
+  "grounding": {
+    "context_scope": "PROJECT",
+    "project_id": "019a6000-0000-7000-8000-000000000003",
+    "project_state_revision": 3,
+    "project_simulation_revision": 3,
+    "test_id": null,
+    "snapshot_id": null,
+    "result_base_simulation_revision": null,
+    "evidence_freshness": "CURRENT",
+    "aggregate_outcome": null,
+    "diagnostic_codes": [],
+    "warning_codes": []
+  },
+  "runtime": {
+    "kind": "DETERMINISTIC_TEMPLATE",
+    "model_id": null,
+    "external_api": false
+  },
+  "refusal_reason": null,
+  "unavailable_reason": null,
+  "notice": "Deterministic TASK-08 template; the TASK-09 model/runtime is not selected yet."
+}

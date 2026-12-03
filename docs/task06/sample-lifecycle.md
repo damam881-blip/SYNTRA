@@ -57,7 +57,8 @@ save_project(session, project.project_id, label="after topology")
 command = accept_ping_command(
     session, project.project_id, source_device_id=pc1.device_id, destination_device_id=pc2.device_id
 )
-# freezes a snapshot at the current revisions and stores its digest
+# freezes a snapshot at the current revisions and stores its digest;
+# presentation_json captures the display names of the devices at capture time
 record_ping_result(session, result_document)
 # immutable result + ping_log row
 ```

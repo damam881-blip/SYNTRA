@@ -106,6 +106,7 @@ Composite PK `(project_id, revision)`.  Append-only (immutability guard).
 | configuration_digest | varchar(64) | no | SHA-256 hex |
 | configuration_json | jsonb | no | frozen projection |
 | canonical_json | text | no | exact bytes hashed |
+| presentation_json | jsonb | yes | immutable presentation metadata (device display names at capture; TASK-08/D-08-016) |
 | created_at | timestamptz | no | |
 
 ### `ping_test_command`

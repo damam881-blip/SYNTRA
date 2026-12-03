@@ -1,0 +1,10 @@
+{
+  "contract_version": "1.0.0",
+  "request_id": "019a6000-0000-7000-8000-000000000001",
+  "task_type": "TROUBLESHOOTING",
+  "context_scope": "SIMULATION",
+  "question": "Why did my ping from PC-A to PC-B fail?",
+  "project_id": "019a6000-0000-7000-8000-000000000003",
+  "test_id": "019a6000-0000-7000-8000-000000000002",
+  "conversation": []
+}

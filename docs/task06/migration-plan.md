@@ -13,6 +13,7 @@
 | Revision | Description |
 |---|---|
 | `0001_initial` | Creates all 16 tables, 10 enum types, indexes, constraints, triggers, views and seeds the default retention policy. |
+| `0002_snapshot_presentation` | Adds nullable `presentation_json` JSONB to `snapshot_ref` for historical display names (owner-approved 2026-12-04; TASK-04/05 presentation-metadata follow-on). |
 
 `upgrade()` calls `Base.metadata.create_all(bind)` then executes
 `app/db/sql/constraints.sql`.  `downgrade()` drops the views, tables and enum

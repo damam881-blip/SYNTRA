@@ -1,0 +1,8 @@
+{
+  "contract_version": "1.0.0",
+  "request_id": "019a6000-0000-7000-8000-000000000021",
+  "task_type": "CONCEPT_EXPLANATION",
+  "context_scope": "GENERAL",
+  "question": "What is ARP and why is it needed on a local network?",
+  "conversation": []
+}

@@ -46,6 +46,13 @@ def capture_snapshot(
     projection = configuration_projection(document)
     canonical = canonical_json_bytes(document)
     digest = configuration_digest(document)
+    presentation = {
+        "schema_version": "1.0.0",
+        "devices": {
+            str(device["device_id"]): {"display_name": device["display_name"]}
+            for device in document["devices"]
+        },
+    }
 
     snapshot = SnapshotRef(
         snapshot_id=uuid7(),
@@ -56,6 +63,7 @@ def capture_snapshot(
         configuration_digest=digest,
         configuration_json=projection,
         canonical_json=canonical.decode("utf-8"),
+        presentation_json=presentation,
     )
     session.add(snapshot)
     session.flush()

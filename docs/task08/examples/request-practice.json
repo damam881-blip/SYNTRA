@@ -1,0 +1,9 @@
+{
+  "contract_version": "1.0.0",
+  "request_id": "019a6000-0000-7000-8000-000000000011",
+  "task_type": "PRACTICE_GENERATION",
+  "context_scope": "PROJECT",
+  "question": "Give me practice questions about this topology.",
+  "project_id": "019a6000-0000-7000-8000-000000000003",
+  "conversation": []
+}
