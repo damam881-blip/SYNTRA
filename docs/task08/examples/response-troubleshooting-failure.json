@@ -1,0 +1,36 @@
+{
+  "contract_version": "1.0.0",
+  "request_id": "019a6000-0000-7000-8000-000000000001",
+  "task_type": "TROUBLESHOOTING",
+  "context_scope": "SIMULATION",
+  "status": "OK",
+  "answer": "The deterministic Simulation Engine recorded FAILURE: 0 of 4 Echo Requests received matching replies.",
+  "explanation": "The deterministic Simulation Engine recorded FAILURE: 0 of 4 Echo Requests received matching replies. Recorded primary diagnostics: NO_MATCHING_ROUTE on the forward path at R1.",
+  "troubleshooting_steps": [
+    "Recorded NO_MATCHING_ROUTE: check for a route matching the destination network."
+  ],
+  "practice_questions": [],
+  "grounding": {
+    "context_scope": "SIMULATION",
+    "project_id": "019a6000-0000-7000-8000-000000000003",
+    "project_state_revision": 12,
+    "project_simulation_revision": 10,
+    "test_id": "019a6000-0000-7000-8000-000000000002",
+    "snapshot_id": "019a6000-0000-7000-8000-000000000004",
+    "result_base_simulation_revision": 10,
+    "evidence_freshness": "CURRENT",
+    "aggregate_outcome": "FAILURE",
+    "diagnostic_codes": [
+      "NO_MATCHING_ROUTE"
+    ],
+    "warning_codes": []
+  },
+  "runtime": {
+    "kind": "DETERMINISTIC_TEMPLATE",
+    "model_id": null,
+    "external_api": false
+  },
+  "refusal_reason": null,
+  "unavailable_reason": null,
+  "notice": null
+}

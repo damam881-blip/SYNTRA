@@ -10,6 +10,8 @@ from app.core.error_handlers import register_error_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestIDMiddleware
 from app.db.session import create_db_engine, create_session_factory
+from app.modules.ai.gateway import AIGateway
+from app.modules.ai.runtime import DeterministicTemplateRuntime
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -23,7 +25,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     engine = create_db_engine()
     app.state.db_engine = engine
     app.state.session_factory = create_session_factory(engine)
+    app.state.ai_gateway = AIGateway(DeterministicTemplateRuntime())
     logger.info("Database engine and session factory initialised")
+    logger.info("Deterministic TASK-08 AI gateway initialised")
     try:
         yield
     finally:

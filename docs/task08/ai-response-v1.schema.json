@@ -1,0 +1,351 @@
+{
+  "$defs": {
+    "AIContextScope": {
+      "description": "How much SYNTRA context a request is allowed to use.",
+      "enum": [
+        "GENERAL",
+        "PROJECT",
+        "SIMULATION"
+      ],
+      "title": "AIContextScope",
+      "type": "string"
+    },
+    "AIEvidenceFreshness": {
+      "description": "Whether the supplied simulation evidence matches the current revision.",
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "NOT_APPLICABLE"
+      ],
+      "title": "AIEvidenceFreshness",
+      "type": "string"
+    },
+    "AIPracticeQuestion": {
+      "additionalProperties": false,
+      "description": "A practice question grounded in current project facts.",
+      "properties": {
+        "question": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "expected_answer": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Expected Answer",
+          "type": "string"
+        },
+        "grounding_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Grounding Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "question",
+        "expected_answer"
+      ],
+      "title": "AIPracticeQuestion",
+      "type": "object"
+    },
+    "AIResponseStatus": {
+      "description": "Outcome of an AI request; never a simulation result.",
+      "enum": [
+        "OK",
+        "REFUSED",
+        "UNAVAILABLE"
+      ],
+      "title": "AIResponseStatus",
+      "type": "string"
+    },
+    "AIRuntimeDescriptor": {
+      "additionalProperties": false,
+      "description": "Replaceable runtime identity; no external AI API is ever permitted.",
+      "properties": {
+        "kind": {
+          "const": "DETERMINISTIC_TEMPLATE",
+          "default": "DETERMINISTIC_TEMPLATE",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Id"
+        },
+        "external_api": {
+          "const": false,
+          "default": false,
+          "title": "External Api",
+          "type": "boolean"
+        }
+      },
+      "title": "AIRuntimeDescriptor",
+      "type": "object"
+    },
+    "AITaskType": {
+      "description": "TASK-08 task families dispatched by the AI Gateway.",
+      "enum": [
+        "TROUBLESHOOTING",
+        "NETWORKING_CHAT",
+        "CONCEPT_EXPLANATION",
+        "PRACTICE_GENERATION"
+      ],
+      "title": "AITaskType",
+      "type": "string"
+    },
+    "ResponseGrounding": {
+      "additionalProperties": false,
+      "description": "Backend-derived provenance; never supplied by the model runtime.",
+      "properties": {
+        "context_scope": {
+          "$ref": "#/$defs/AIContextScope"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_state_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project State Revision"
+        },
+        "project_simulation_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Simulation Revision"
+        },
+        "test_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Test Id"
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Id"
+        },
+        "result_base_simulation_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result Base Simulation Revision"
+        },
+        "evidence_freshness": {
+          "$ref": "#/$defs/AIEvidenceFreshness"
+        },
+        "aggregate_outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "SUCCESS",
+                "PARTIAL_SUCCESS",
+                "FAILURE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aggregate Outcome"
+        },
+        "diagnostic_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Diagnostic Codes",
+          "type": "array"
+        },
+        "warning_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warning Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "context_scope",
+        "evidence_freshness"
+      ],
+      "title": "ResponseGrounding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned response returned to Unity after validation.",
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "task_type": {
+      "$ref": "#/$defs/AITaskType"
+    },
+    "context_scope": {
+      "$ref": "#/$defs/AIContextScope"
+    },
+    "status": {
+      "$ref": "#/$defs/AIResponseStatus"
+    },
+    "answer": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Answer",
+      "type": "string"
+    },
+    "explanation": {
+      "anyOf": [
+        {
+          "maxLength": 8000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Explanation"
+    },
+    "troubleshooting_steps": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Troubleshooting Steps",
+      "type": "array"
+    },
+    "practice_questions": {
+      "items": {
+        "$ref": "#/$defs/AIPracticeQuestion"
+      },
+      "maxItems": 10,
+      "title": "Practice Questions",
+      "type": "array"
+    },
+    "grounding": {
+      "$ref": "#/$defs/ResponseGrounding"
+    },
+    "runtime": {
+      "$ref": "#/$defs/AIRuntimeDescriptor"
+    },
+    "refusal_reason": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Refusal Reason"
+    },
+    "unavailable_reason": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unavailable Reason"
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notice"
+    }
+  },
+  "required": [
+    "request_id",
+    "task_type",
+    "context_scope",
+    "status",
+    "answer",
+    "grounding",
+    "runtime"
+  ],
+  "title": "AIResponse",
+  "type": "object"
+}

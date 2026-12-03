@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "AIContextScope": {
+      "description": "How much SYNTRA context a request is allowed to use.",
+      "enum": [
+        "GENERAL",
+        "PROJECT",
+        "SIMULATION"
+      ],
+      "title": "AIContextScope",
+      "type": "string"
+    },
+    "AITaskType": {
+      "description": "TASK-08 task families dispatched by the AI Gateway.",
+      "enum": [
+        "TROUBLESHOOTING",
+        "NETWORKING_CHAT",
+        "CONCEPT_EXPLANATION",
+        "PRACTICE_GENERATION"
+      ],
+      "title": "AITaskType",
+      "type": "string"
+    },
+    "ConversationTurn": {
+      "additionalProperties": false,
+      "description": "One client-supplied prior message, selected within the privacy budget.\n\nConversation content is untrusted user content. It is never interpreted as\na system instruction and is never persisted by the backend.",
+      "properties": {
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "content": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "ConversationTurn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned request accepted by the AI Gateway.\n\n``context_scope`` is explicit so that the context-dependent/general\ndistinction (BR-008 open item) is deterministic and auditable rather than\nhidden in a model heuristic.\n\n``project_id`` is optional so that ``GENERAL`` requests do not need a\nproject. The model enforces the exact project/test relationship for each\nscope: GENERAL has neither, PROJECT has a project, and SIMULATION has both\na project and a test result reference.",
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "task_type": {
+      "$ref": "#/$defs/AITaskType"
+    },
+    "context_scope": {
+      "$ref": "#/$defs/AIContextScope"
+    },
+    "question": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "project_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Project Id"
+    },
+    "test_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Test Id"
+    },
+    "conversation": {
+      "items": {
+        "$ref": "#/$defs/ConversationTurn"
+      },
+      "maxItems": 8,
+      "title": "Conversation",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request_id",
+    "task_type",
+    "context_scope",
+    "question"
+  ],
+  "title": "AIRequest",
+  "type": "object"
+}

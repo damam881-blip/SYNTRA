@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
     BigInteger,
@@ -61,6 +62,7 @@ class SnapshotRef(Base):
     configuration_digest: Mapped[str] = mapped_column(String(64), nullable=False)
     configuration_json: Mapped[dict] = mapped_column(JSONB, nullable=False)
     canonical_json: Mapped[str] = mapped_column(Text, nullable=False)
+    presentation_json: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
