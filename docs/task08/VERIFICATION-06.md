@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Date | 2026-12-04 (final reconciliation re-run) |
+| Date | 2026-12-04 (incremental migration verification) |
 | Command | `python scripts/check.py` |
-| Result | **All quality checks passed — 663 passed** |
+| Result | **All quality checks passed — 664 passed** |
 | Ruff | `All checks passed!` |
-| Ruff format | `186 files already formatted` |
-| Duration | 118.37 s |
-| Suites | Unit 524 passed; Integration (PostgreSQL) 121 passed; Reference contracts 18 passed |
+| Ruff format | `188 files already formatted` |
+| Duration | 128.67 s |
+| Suites | Unit 524 passed; Integration (PostgreSQL) 122 passed; Reference contracts 18 passed |
 | Owner sign-off | 2026-12-04 (confirmed by owner — TASK-08 COMPLETE) |
 
 ## 1. Full-suite result
@@ -18,10 +18,10 @@
 All checks passed!
 
 >>> Ruff formatting
-186 files already formatted
+188 files already formatted
 
 >>> Pytest
-663 passed in 118.37s (0:01:58)
+664 passed in 128.67s (0:02:08)
 
 All quality checks passed.
 ```
@@ -31,9 +31,9 @@ All quality checks passed.
 | Suite | Count | Change |
 |---|---|---|
 | Unit | 524 | TASK-08 AI + route/openapi coverage added to the 483 baseline |
-| Integration (PostgreSQL) | 121 | TASK-08 AI endpoint coverage added to the 98 baseline |
+| Integration (PostgreSQL) | 122 | TASK-08 AI endpoint coverage added to the 98 baseline |
 | Reference contract | 18 | unchanged |
-| **Total** | **663** | |
+| **Total** | **664** | |
 
 Baseline before TASK-08 was 599 passed (483 unit, 98 integration, 18 contract).
 
@@ -42,7 +42,8 @@ Baseline before TASK-08 was 599 passed (483 unit, 98 integration, 18 contract).
 > **2026-12-03** recorded **652 passed**, the live-topology freshness regression
 > pass brought the run to **656 passed**, and the owner-approved historical
 > presentation change added seven tests for a final **663 passed** on
-> **2026-12-04**.
+> **2026-12-04**, and the incremental 0001→0002 migration test added one more
+> integration test for **664 passed**.
 
 ## 2. New TASK-08 tests
 
@@ -106,6 +107,9 @@ python -m pytest tests/integration/db/test_api_ai.py -q
 
 python -m pytest tests/unit/test_api_routes.py tests/unit/test_openapi_snapshot.py -q
 10 passed
+
+python -m pytest tests/integration/db/test_migration_incremental.py -q
+1 passed
 ```
 
 ## 4. Contract artifacts

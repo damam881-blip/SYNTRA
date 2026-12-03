@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Date | 2026-12-04 (final reconciliation, owner presentation decision) |
-| Status | **COMPLETE — IMPLEMENTED, DOCUMENTED, AND VERIFIED** (owner sign-off 2026-12-04; final verification: 663 passed, Ruff clean, 186 files formatted; historical display-name migration and tests included) |
+| Status | **COMPLETE — IMPLEMENTED, DOCUMENTED, AND VERIFIED** (owner sign-off 2026-12-04; final verification: 664 passed, Ruff clean, 188 files formatted; historical display-name migration and tests included) |
 | Basis | Approved requirements plus the TASK-08 package description |
 | Constraint | No standalone official TASK-08 specification was available |
 
@@ -130,7 +130,7 @@ user-visible device display names keyed by stable device ID.
 **Owner decision**
 
 Approved by the owner on 2026-12-04. **Implementation status**: IMPLEMENTED and
-verified (full gate **663 passed**; see
+verified (full gate **664 passed**; see
 [`VERIFICATION-06.md`](VERIFICATION-06.md)).
 
 ---
