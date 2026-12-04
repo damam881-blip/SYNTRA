@@ -60,13 +60,11 @@ TASK-08 denies unknown and cross-project references and includes a PostgreSQL in
 
 ## 4. Verification evidence and limitations
 
-The final TASK-08 verification record documents:
+The historical pre-hardening TASK-08 baseline was 664 passed: 524 unit, 122 PostgreSQL integration, and 18 reference tests, with Ruff clean and 188 files formatted.
 
-- 664 passed: 524 unit, 122 PostgreSQL integration, 18 reference tests.
-- Ruff checks clean; 188 files already formatted.
-- Real PostgreSQL integration cases cover successful and failed Ping explanation, stale evidence, project context, General requests, unknown/cross-project references, digest corruption, no mutation, current topology after save, new Ping snapshot freshness, and preservation of historical Ping snapshots.
+The M5 hardening branch adds two unit tests (typed timeout mapping and current-question trust boundary). On 2026-12-04, the owner ran the Windows full quality gate with ` .\scripts\check.ps1 `: Ruff linting passed, Ruff formatting reported 189 files already formatted, and the full suite reported **666 passed in 128.78s**. The focused `tests/unit/ai/test_gateway.py` run reported **11 passed in 0.65s**.
 
-This M5 hardening change adds two more unit tests (typed timeout mapping and current-question trust boundary). The 664 count is the previous TASK-08 baseline; the new branch's tests must be executed before publishing a new total. Do not claim 666 or a full-suite pass until the exact branch has been tested.
+The 666 passing total comprises 526 unit, 122 PostgreSQL integration, and 18 reference tests (the unit count is the 524 baseline plus the two new Gateway tests). This is local verification evidence; no GitHub Actions run was returned for the then-current head. Real PostgreSQL integration cases cover successful and failed Ping explanation, stale evidence, project context, General requests, unknown/cross-project references, digest corruption, no mutation, current topology after save, new Ping snapshot freshness, and preservation of historical Ping snapshots.
 
 The frozen TASK-05 audit baseline records 3 VERIFIED_CONTRACT, 16 PARTIAL_CONTRACT and 21 NOT_EXECUTED among 40 source acceptance cases. Its T5-AC-37 AI-consumer case was originally marked NOT_EXECUTED. TASK-08 now adds real backend evidence-consumption tests, but the frozen `contracts/reference/**` artifacts and audit are not edited by this closure review. Record any later reclassification through the project's controlled traceability process.
 
@@ -74,7 +72,7 @@ The frozen TASK-05 audit baseline records 3 VERIFIED_CONTRACT, 16 PARTIAL_CONTRA
 
 | Item | Owner | Required evidence |
 |---|---|---|
-| Run targeted AI tests and full quality gate on the M5 hardening branch | Backend Owner | Captured exact command output; update test totals only from the run |
+| Backend full-suite verification on the M5 hardening branch | Backend Owner | **DONE** — targeted Gateway 11 passed; full quality gate 666 passed; Ruff lint and format passed |
 | Verify Unity request/response binding and visible states for OK / REFUSED / UNAVAILABLE / STALE | Unity Owner + Backend Owner | Unity consumer smoke test against the v1.0.0 contract |
 | Confirm local single-user demo boundary or approve a future auth/ownership design | Project Owner + Backend Owner | Explicit decision; no invented identity model |
 | Review prompt boundary and interim phrase validator | AI Owner | Accept interim TASK-08 guardrail; real model red-team remains TASK-09 |
