@@ -6,7 +6,7 @@
 | Review date | 2026-12-04 |
 | Implementation baseline | TASK-08, PR #15, merged to `main` |
 | Core gate | **IMPLEMENTED — CORE GATE PASSED** |
-| Final milestone acceptance | **OPEN — OWNER REVIEWS / DEFERRED RUNTIME EVIDENCE** |
+| Final milestone acceptance | **OPEN — MULTI-USER AUTHORIZATION IMPLEMENTATION / AI OWNER REVIEW** |
 | Model selected | No |
 | External hosted AI API | None |
 
@@ -14,7 +14,7 @@
 
 M5's backend contract-and-context foundation is implemented by TASK-08. It is not appropriate to restart M5 or duplicate TASK-08. The core gate is evidenced by versioned request/response schemas, deterministic task/scope dispatch, read-only context assembly, freshness/provenance, bounded conversation handling, response grounding, and PostgreSQL integration tests.
 
-Final M5 acceptance remains open because the Unity consumer review is outside this backend repository, the current project model is single-user and has no authenticated owner identity, and real model prompt-injection/deadline behavior cannot be evaluated before TASK-09 supplies a concrete inference runtime.
+Final M5 acceptance remains open because the selected multi-user model requires backend authentication and owner-scoped authorization that are not implemented yet, and the AI Owner review of the interim prompt/timeout contracts is still to be recorded. The Project Owner's decision C is recorded in `ADR-08-017_multi-user-auth-and-project-ownership.md`. Unity request/response binding and UI smoke testing are explicitly **DEFERRED until Unity integration begins**; this is not a backend-only M5 blocker. Real model prompt-injection evaluation and hard inference deadline/cancellation remain TASK-09 runtime work.
 
 This status deliberately separates implementation from owner approval. It does not mark TASK-09, TASK-10, Unity integration, or the overall AI readiness gate complete.
 
@@ -29,11 +29,11 @@ This status deliberately separates implementation from owner approval. It does n
 | Read-only Project Context | Current committed project document at a consistent revision; no simulation evidence mixed in | PASS |
 | Conversation Context | Client-supplied only; max 8 accepted, last 4 selected, 2,000 chars per turn; no backend persistence/history lookup | PASS |
 | Freshness and revisions | `CURRENT` / `STALE` based on simulation revision; project reads are revision-consistent; historical Ping remains bound to its original snapshot | PASS |
-| Authorization/context membership | Missing/cross-project project or test references fail closed; integration test covers cross-project Ping isolation | PARTIAL — no authenticated user identity or Project Ownership model exists |
+| Authorization/context membership | Existing checks reject unknown/cross-project references; cross-user protection is specified in ADR-08-017 | PARTIAL — multi-user decision accepted; authentication, ownership and cross-user enforcement not yet implemented |
 | Prompt boundary | Engine-only authority, no-invention rules, untrusted current question/conversation, runtime output validation for known mutation claims and direct outcome contradictions | PARTIAL — contract boundary is tested; no real model/red-team corpus exists |
 | Timeout/refusal/unavailable envelope | `OK`, `REFUSED`, `UNAVAILABLE`; Gateway now maps `RuntimeTimeoutError` to `RUNTIME_TIMEOUT` | PARTIAL — typed timeout path exists; real deadline enforcement belongs to the concrete TASK-09 runtime |
 | Mock runtime first / no premature model selection | `DeterministicTemplateRuntime`; no model selection, embeddings, RAG, fine-tuning, Cloud GPU or external hosted AI API | PASS |
-| Unity contract consumption | Backend endpoint and OpenAPI contract exist | PENDING — Unity-side request/response binding and UI review are not evidenced in this repository |
+| Unity contract consumption | Backend endpoint and OpenAPI contract exist | **DEFERRED** — perform request/response binding and UI smoke tests when Unity integration begins; excluded from backend-only M5 exit gate |
 
 ## 3. Explicit design interpretation
 
@@ -56,7 +56,7 @@ The current user question and conversation turns are explicitly untrusted data a
 
 ### 3.4 Authorization boundary
 
-TASK-08 denies unknown and cross-project references and includes a PostgreSQL integration test for a Ping result belonging to another project. However, the repository has no authenticated user principal or `owner_id` on projects. Do not add placeholder identity or pretend project-ID validation is user authorization. A multi-user deployment requires an approved authentication and Project Ownership design. For a local single-user graduation demo, the owner must explicitly accept and document that narrower operating boundary.
+The Project Owner selected **C — Multi-user from the start**. The decision is recorded in `ADR-08-017_multi-user-auth-and-project-ownership.md`: backend-managed accounts, authenticated bearer access, rotating/revocable refresh sessions, server-derived project ownership, owner-scoped reads and writes, and fail-closed cross-user AI context checks. This is an accepted architecture decision, **not evidence that the code is already implemented**. The current branch still has no authenticated user principal or project owner column. M5 authorization remains PARTIAL until the implementation and PostgreSQL cross-user tests pass. Existing ownerless project rows must remain inaccessible until their ownership is assigned through a controlled, auditable procedure.
 
 ## 4. Verification evidence and limitations
 
@@ -73,12 +73,12 @@ The frozen TASK-05 audit baseline records 3 VERIFIED_CONTRACT, 16 PARTIAL_CONTRA
 | Item | Owner | Required evidence |
 |---|---|---|
 | Backend full-suite verification on the M5 hardening branch | Backend Owner | **DONE** — targeted Gateway 11 passed; full quality gate 666 passed; Ruff lint and format passed |
-| Verify Unity request/response binding and visible states for OK / REFUSED / UNAVAILABLE / STALE | Unity Owner + Backend Owner | Unity consumer smoke test against the v1.0.0 contract |
-| Confirm local single-user demo boundary or approve a future auth/ownership design | Project Owner + Backend Owner | Explicit decision; no invented identity model |
-| Review prompt boundary and interim phrase validator | AI Owner | Accept interim TASK-08 guardrail; real model red-team remains TASK-09 |
-| Verify runtime deadline and cancellation semantics | AI Owner | Concrete runtime implementation and timeout tests in TASK-09 |
+| Implement multi-user identity, owner-scoped project access and audit attribution | Backend Owner | Implement ADR-08-017; migrations; protected routes; refresh rotation/revocation; cross-user PostgreSQL regression tests |
+| Review prompt boundary and interim phrase validator | AI Owner | Review the TASK-08 instruction boundary and deterministic response validation; real model red-team remains TASK-09 |
+| Confirm timeout contract boundary | AI Owner | Accept typed `RUNTIME_TIMEOUT` → structured `UNAVAILABLE`; hard deadline/cancellation is TASK-09 runtime evidence, not a claim of current enforcement |
+| Verify Unity request/response binding and visible states for OK / REFUSED / UNAVAILABLE / STALE | Unity Owner + Backend Owner | **DEFERRED until Unity integration begins**; run smoke tests against the v1.0.0 contract then |
 
-M5 can be marked **CLOSED** after the required Backend/AI/Unity owner reviews and the local operating-boundary decision are recorded. Model selection, real LLM adversarial evaluation, hard inference deadlines, Local fallback, RAG/Embeddings, and Cloud routing remain later milestones/tasks.
+M5 backend acceptance can be considered for closure after multi-user authentication/ownership code and cross-user regression tests pass, the AI Owner records acceptance of the TASK-08 prompt/timeout contract boundary, and the 666-test baseline is re-run on the final integrated branch. Unity consumer testing is deferred until Unity integration starts and does not block the backend-only closure decision. Real LLM adversarial evaluation, hard inference deadlines/cancellation, Local fallback, RAG/Embeddings, and Cloud routing remain later milestones/tasks.
 
 ## 6. Scope boundary to M6–M8
 
