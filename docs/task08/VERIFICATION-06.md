@@ -203,3 +203,19 @@ that evaluation remains in TASK-09.
 - No load/performance test exists because no model or large payload runtime is
   present yet.
 - No adversarial prompt-injection corpus exists yet; that belongs to TASK-09.
+
+## 8. Owner decision update — 2026-12-04
+
+The Project Owner selected **C — Multi-user from the start**. The accepted
+architecture is recorded in
+`docs/task08/ADR-08-017_multi-user-auth-and-project-ownership.md`.
+
+This decision update is documentation only. It does not add authentication,
+user records, refresh sessions, project ownership, or route authorization, and
+it does not add tests to the 666-test result above. The authentication and
+cross-user isolation implementation must be verified in a separate run before
+M5 authorization can pass.
+
+Unity API-consumer review and client smoke tests are explicitly **DEFERRED
+until Unity integration begins**. They are not reported as completed and are
+not a blocker for the backend-only M5 closure gate.
