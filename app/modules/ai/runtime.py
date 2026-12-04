@@ -87,6 +87,14 @@ class RuntimeUnavailableError(RuntimeError):
     """Raised when the configured runtime cannot produce a response."""
 
 
+class RuntimeTimeoutError(RuntimeError):
+    """Raised when a runtime's configured inference deadline expires.
+
+    Concrete TASK-09 adapters must enforce and, where supported, cancel their
+    own work at the deadline before raising this signal.
+    """
+
+
 class InferenceRuntime(Protocol):
     """Minimal protocol every TASK-09 runtime must satisfy."""
 

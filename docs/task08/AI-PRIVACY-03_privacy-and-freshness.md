@@ -40,6 +40,10 @@ specified with the TASK-09 model selection.
 - Authoritative facts are structured fields, not free text supplied by a model.
 - The instruction packet states that the Engine is the only authority and that
   facts must not be invented.
+- Both the current question and supplied conversation turns are explicitly
+  identified as untrusted user content. They cannot expand the selected context
+  scope, override system instructions, reveal protected data, invent network
+  facts, or authorize topology/simulation mutations.
 - Grounding is attached after generation and validated against the context.
 - Mutation claims are rejected.
 - Contradictions of the aggregate outcome are rejected.
@@ -114,8 +118,15 @@ The contract represents this as:
 ```
 
 HTTP status remains `200` because the request was processed and the AI outcome
-is a structured result. Error categories, timeouts, and fallback policy remain
-to be specified; the current template runtime has no timeout path.
+is a structured result. The Gateway recognises a typed `RuntimeTimeoutError`
+and maps it to `UNAVAILABLE` with reason `RUNTIME_TIMEOUT`, while preserving
+backend-derived grounding.
+
+This is a timeout signal contract, not a hard wall-clock timeout implementation:
+the deterministic template performs no long-running inference. A concrete
+TASK-09 runtime must enforce its configured deadline and cancel/stop work where
+the runtime supports it before raising `RuntimeTimeoutError`. Cloud/local
+fallback routing remains TASK-10 work.
 
 ## 8. Security items still pending
 
@@ -123,9 +134,28 @@ The following are explicitly **not** implemented in TASK-08:
 
 - local model file integrity and access control;
 - runtime process sandboxing and resource limits;
-- authentication/authorization beyond the existing single-user local model;
+- full authenticated account/session management and owner-scoped project authorization; the selected multi-user design is recorded in `ADR-08-017_multi-user-auth-and-project-ownership.md` but is **not implemented by TASK-08 yet**;
 - rate limiting and denial-of-service controls for inference;
 - retention policy for any future stored conversations;
 - content-safety policy for generated education content.
 
 They require the TASK-09 local-runtime design and owner approval.
+
+## 9. Multi-user authorization decision (implementation pending)
+
+The Project Owner selected **multi-user from the start** on 2026-12-04. See
+`ADR-08-017_multi-user-auth-and-project-ownership.md` for the backend-managed
+account, bearer-token, rotating refresh-session and project-owner design.
+
+This ADR does not change the current runtime behavior. The current code still
+has no authenticated principal or project owner relation, so it must not be
+treated as safe for multiple independent users yet. Before enabling multiple
+accounts, every application API route must require authentication, project
+queries and mutations must be owner-scoped, and AI context resolution must
+verify ownership before reading any project, Ping result or snapshot. Legacy
+projects without an owner must remain inaccessible until explicitly assigned
+through a controlled and auditable process.
+
+The Unity client authentication and API-consumer smoke tests are deferred until
+Unity integration begins. The backend auth API contract must be available for
+that integration phase.

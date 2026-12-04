@@ -19,7 +19,11 @@ from app.modules.ai.contracts import (
     AIRuntimeDescriptor,
 )
 from app.modules.ai.instructions import build_instruction_packet
-from app.modules.ai.runtime import InferenceRuntime, RuntimeUnavailableError
+from app.modules.ai.runtime import (
+    InferenceRuntime,
+    RuntimeTimeoutError,
+    RuntimeUnavailableError,
+)
 from app.modules.ai.validation import (
     AIResponseValidationError,
     build_grounding,
@@ -40,6 +44,9 @@ class AIGateway:
         packet = build_instruction_packet(request, context)
         try:
             output = self._runtime.generate(packet)
+        except RuntimeTimeoutError:
+            logger.warning("ai_runtime_timeout request_id=%s", request.request_id)
+            return unavailable_response(request, context, "RUNTIME_TIMEOUT")
         except RuntimeUnavailableError:
             logger.warning("ai_runtime_unavailable request_id=%s", request.request_id)
             return unavailable_response(request, context, "RUNTIME_UNAVAILABLE")
