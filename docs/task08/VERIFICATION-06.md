@@ -2,35 +2,39 @@
 
 | Field | Value |
 |---|---|
-| Date | 2026-12-04 (incremental migration verification) |
-| Command | `python scripts/check.py` |
-| Result | **All quality checks passed — 664 passed** |
+| Date | 2026-12-04 (M5 hardening branch full verification) |
+| Command | ` .\scripts\check.ps1 ` (Windows full quality gate) |
+| Result | **All quality checks passed — 666 passed** |
 | Ruff | `All checks passed!` |
-| Ruff format | `188 files already formatted` |
-| Duration | 128.67 s |
-| Suites | Unit 524 passed; Integration (PostgreSQL) 122 passed; Reference contracts 18 passed |
+| Ruff format | `189 files already formatted` |
+| Duration | 128.78 s |
+| Suites | 666 passed total; two additional M5 hardening unit tests passed over the 664-test baseline |
 | Owner sign-off | 2026-12-04 (confirmed by owner — TASK-08 COMPLETE) |
 
 ## 1. Full-suite result
 
 ```text
->>> Ruff linting
+[1/3] Ruff linting
 All checks passed!
 
->>> Ruff formatting
-188 files already formatted
+[2/3] Ruff formatting
+189 files already formatted
 
->>> Pytest
-664 passed in 128.67s (0:02:08)
+[3/3] Pytest
+666 passed in 128.78s (0:02:08)
 
 All quality checks passed.
 ```
+
+The full gate was run locally on Windows with Python 3.12 using
+` .\scripts\check.ps1 `. The 666 passing tests include the two M5 closure
+hardening unit tests added on `feature/m5-closure-hardening`.
 
 ### Breakdown
 
 | Suite | Count | Change |
 |---|---|---|
-| Unit | 524 | TASK-08 AI + route/openapi coverage added to the 483 baseline |
+| Unit | 526 | 524-test TASK-08 baseline plus the two M5 hardening unit tests |
 | Integration (PostgreSQL) | 122 | TASK-08 AI endpoint coverage added to the 98 baseline |
 | Reference contract | 18 | unchanged |
 | **Total** | **664** | |
@@ -53,7 +57,7 @@ Baseline before TASK-08 was 599 passed (483 unit, 98 integration, 18 contract).
 |---|---|---|
 | `test_contracts.py` | 12 | Version, task/scope pairing, optional/general project rules, unknown-field rejection, conversation bounds, status enum, conversation structure |
 | `test_intent.py` | 4 | Project vs simulation routing, general no-context, last-four conversation selection |
-| `test_gateway.py` | 10 | Grounded failure, stale evidence, contradiction rejection, mutation-claim rejection, runtime failure, unexpected runtime exception, practice grounding, general refusal, conversation selection/untrusted rule |
+| `test_gateway.py` | 12 | Previous Gateway coverage plus typed timeout mapping and current-question untrusted-content boundary |
 | `test_contract_snapshot.py` | 2 | Request and response JSON Schema snapshots match Pydantic models |
 | `test_examples.py` | 7 | All documented request/response examples validate (including new `request-general.json`) |
 | `test_context_labels.py` | 3 | Presentation metadata wins, legacy generated-label fallback, snapshot-only device coverage |
@@ -93,11 +97,18 @@ The integration suite requires the optional `testing` extra (`pgserver`) and
 starts an ephemeral PostgreSQL instance; it is skipped automatically when the
 extra is absent.
 
+The full 2026-12-04 hardening-branch run reported 666 passing tests. The suite
+breakdown is 526 unit, 122 PostgreSQL integration and 18 reference tests (the
+unit total is the 524 baseline plus the two new Gateway tests).
+
 ## 3. Targeted runs
 
 ```text
 python -m pytest tests/unit/ai -q
 40 passed
+
+python -m pytest tests/unit/ai/test_gateway.py -q
+11 passed in 0.65s
 
 python -m pytest tests/integration/db/test_snapshot_presentation.py -q
 3 passed
@@ -169,10 +180,12 @@ The M5 closure-hardening branch adds two unit tests:
   success, expose protected data and mutate topology stays in the user-question
   field; the system instruction packet labels it untrusted.
 
-**Execution status:** these additions are not included in the earlier
-664-passing verification result. Run the targeted AI tests and full
-`python scripts/check.py` gate on the M5 hardening branch before recording a new
-pass count.
+**Execution status — PASSED (2026-12-04):** the M5 hardening branch was tested
+locally with ` .\scripts\check.ps1 `. Ruff linting passed, Ruff formatting
+reported 189 files already formatted, and the full test suite reported **666
+passed in 128.78s**. The focused Gateway run reported **11 passed in 0.65s**.
+The full-suite count includes both tests listed above; 664 is retained only as
+the historical pre-hardening baseline.
 
 **Timeout limitation:** this test verifies the typed timeout signal and Gateway
 envelope, not wall-clock enforcement or cancellation. A concrete TASK-09 runtime
