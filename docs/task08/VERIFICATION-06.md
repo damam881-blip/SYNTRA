@@ -37,7 +37,7 @@ hardening unit tests added on `feature/m5-closure-hardening`.
 | Unit | 526 | 524-test TASK-08 baseline plus the two M5 hardening unit tests |
 | Integration (PostgreSQL) | 122 | TASK-08 AI endpoint coverage added to the 98 baseline |
 | Reference contract | 18 | unchanged |
-| **Total** | **664** | |
+| **Total** | **666** | |
 
 Baseline before TASK-08 was 599 passed (483 unit, 98 integration, 18 contract).
 
