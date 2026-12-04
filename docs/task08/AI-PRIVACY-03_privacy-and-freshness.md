@@ -134,9 +134,28 @@ The following are explicitly **not** implemented in TASK-08:
 
 - local model file integrity and access control;
 - runtime process sandboxing and resource limits;
-- authentication/authorization beyond the existing single-user local model;
+- full authenticated account/session management and owner-scoped project authorization; the selected multi-user design is recorded in `ADR-08-017_multi-user-auth-and-project-ownership.md` but is **not implemented by TASK-08 yet**;
 - rate limiting and denial-of-service controls for inference;
 - retention policy for any future stored conversations;
 - content-safety policy for generated education content.
 
 They require the TASK-09 local-runtime design and owner approval.
+
+## 9. Multi-user authorization decision (implementation pending)
+
+The Project Owner selected **multi-user from the start** on 2026-12-04. See
+`ADR-08-017_multi-user-auth-and-project-ownership.md` for the backend-managed
+account, bearer-token, rotating refresh-session and project-owner design.
+
+This ADR does not change the current runtime behavior. The current code still
+has no authenticated principal or project owner relation, so it must not be
+treated as safe for multiple independent users yet. Before enabling multiple
+accounts, every application API route must require authentication, project
+queries and mutations must be owner-scoped, and AI context resolution must
+verify ownership before reading any project, Ping result or snapshot. Legacy
+projects without an owner must remain inaccessible until explicitly assigned
+through a controlled and auditable process.
+
+The Unity client authentication and API-consumer smoke tests are deferred until
+Unity integration begins. The backend auth API contract must be available for
+that integration phase.
